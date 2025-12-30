@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillRoute AI - Data-driven career guidance for future-ready professionals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white section-padding">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">SkillRoute AI</h1>
+            <p class="text-xl md:text-2xl mb-8 text-gray-100">Data-driven career guidance for future-ready professionals</p>
+            <button id="hero-cta" class="btn-primary text-white px-8 py-4 rounded-lg text-lg font-semibold">
+                Check Your Career Path
+            </button>
+        </div>
+    </section>
+
+    <!-- Skill Assessment Section -->
+    <section id="skill-assessment" class="section-padding bg-white">
+        <div class="container mx-auto px-6 max-w-2xl">
+            <h2 class="text-4xl font-bold text-center mb-4 gradient-text">Skill Assessment</h2>
+            <p class="text-center text-gray-600 mb-12">Discover your career potential with our AI-powered analysis</p>
+            
+            <form id="skill-form" class="bg-gray-50 p-8 rounded-xl shadow-lg">
+                <div class="mb-6">
+                    <label for="name" class="block text-gray-700 font-semibold mb-2">Name</label>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        name="name" 
+                        required
+                        class="form-input w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:outline-none"
+                        placeholder="Enter your full name"
+                    >
+                </div>
+                
+                <div class="mb-6">
+                    <label for="email" class="block text-gray-700 font-semibold mb-2">Email</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        required
+                        class="form-input w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:outline-none"
+                        placeholder="your.email@example.com"
+                    >
+                </div>
+                
+                <div class="mb-8">
+                    <label for="current-role" class="block text-gray-700 font-semibold mb-2">Current Role</label>
+                    <input 
+                        type="text" 
+                        id="current-role" 
+                        name="current-role" 
+                        required
+                        class="form-input w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:outline-none"
+                        placeholder="e.g., Marketing Analyst, Data Scientist, etc."
+                    >
+                </div>
+                
+                <button 
+                    type="submit" 
+                    id="form-submit"
+                    class="btn-primary text-white w-full py-4 rounded-lg text-lg font-semibold"
+                >
+                    Analyze My Skills
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Career Insights Section -->
+    <section id="career-insights" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-4xl font-bold text-center mb-12 gradient-text">Career Insights</h2>
+            
+            <div class="space-y-8 text-gray-700 leading-relaxed">
+                <div class="bg-white p-8 rounded-xl shadow-md card-hover">
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900">In-Demand Skills for 2024</h3>
+                    <p class="mb-4">
+                        The job market is rapidly evolving, and certain skills are becoming increasingly valuable. 
+                        Data analysis, machine learning, and cloud computing top the list of most sought-after technical skills. 
+                        Employers are looking for professionals who can interpret data, make data-driven decisions, and leverage 
+                        AI tools to solve complex business problems.
+                    </p>
+                    <p>
+                        Soft skills like critical thinking, communication, and adaptability are equally important. 
+                        The ability to translate technical insights into actionable business strategies is what sets 
+                        top performers apart in today's competitive landscape.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-md card-hover">
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900">AI & Data Careers</h3>
+                    <p class="mb-4">
+                        Artificial Intelligence and Data Science represent some of the fastest-growing career paths. 
+                        Roles like Data Scientist, Machine Learning Engineer, and AI Research Scientist offer excellent 
+                        growth potential and competitive salaries. These positions require a strong foundation in mathematics, 
+                        statistics, and programming, along with domain expertise.
+                    </p>
+                    <p class="mb-4">
+                        The demand for AI professionals spans across industries—from healthcare and finance to marketing 
+                        and e-commerce. Companies are investing heavily in AI infrastructure, creating thousands of new 
+                        opportunities for skilled professionals. Specializations in natural language processing, computer 
+                        vision, and predictive analytics are particularly hot.
+                    </p>
+                    <p>
+                        Career progression typically moves from junior analyst roles to senior data scientist positions, 
+                        with opportunities to lead teams or become a Chief Data Officer. Continuous learning and staying 
+                        updated with the latest tools and frameworks is crucial for long-term success in this field.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-md card-hover">
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900">Marketing Analytics Roles</h3>
+                    <p class="mb-4">
+                        Marketing Analytics has transformed how businesses understand and engage with their customers. 
+                        Modern marketing teams rely on data to optimize campaigns, measure ROI, and personalize customer 
+                        experiences. Roles in this field include Marketing Analyst, Digital Marketing Manager, and 
+                        Marketing Data Scientist.
+                    </p>
+                    <p class="mb-4">
+                        These professionals use tools like Google Analytics, Tableau, and SQL to analyze customer behavior, 
+                        track campaign performance, and identify growth opportunities. They work closely with marketing teams 
+                        to translate data insights into actionable strategies that drive revenue and customer engagement.
+                    </p>
+                    <p>
+                        The field requires a unique blend of analytical skills and marketing intuition. Successful marketing 
+                        analysts understand both the technical aspects of data analysis and the creative elements of marketing. 
+                        With the rise of digital marketing and e-commerce, the demand for skilled marketing analysts continues 
+                        to grow across all industries.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section id="video-section" class="section-padding bg-white">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-4xl font-bold text-center mb-12 gradient-text">How Data Analytics Shapes Modern Careers</h2>
+            <div class="bg-gray-900 rounded-xl overflow-hidden shadow-2xl" style="position: relative; padding-bottom: 56.25%; height: 0;">
+                <iframe 
+                    id="career-video"
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                    src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                    title="How data analytics shapes modern careers"
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen
+                ></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download-section" class="section-padding bg-gradient-to-r from-purple-600 to-indigo-600 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-6">Get Your Career Roadmap</h2>
+            <p class="text-xl mb-8 text-gray-100">Download our comprehensive guide to planning your data-driven career path</p>
+            <a 
+                id="pdf-download"
+                href="/static/career-roadmap.pdf" 
+                download
+                class="inline-block bg-white text-purple-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition-all duration-300 shadow-lg"
+            >
+                <i class="fas fa-download mr-2"></i>Download Career Roadmap PDF
+            </a>
+        </div>
+    </section>
+
+    <!-- External Resources Section -->
+    <section id="external-resources" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-4xl font-bold text-center mb-12 gradient-text">External Resources</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <a 
+                    id="linkedin-link"
+                    href="https://www.linkedin.com" 
+                    target="_blank"
+                    class="bg-white p-6 rounded-xl shadow-md card-hover text-center block"
+                >
+                    <i class="fab fa-linkedin text-4xl text-blue-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900">LinkedIn</h3>
+                    <p class="text-gray-600">Connect with professionals and explore career opportunities</p>
+                </a>
+                
+                <a 
+                    id="coursera-link"
+                    href="https://www.coursera.org" 
+                    target="_blank"
+                    class="bg-white p-6 rounded-xl shadow-md card-hover text-center block"
+                >
+                    <i class="fas fa-graduation-cap text-4xl text-blue-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900">Coursera</h3>
+                    <p class="text-gray-600">Enroll in courses to advance your skills and career</p>
+                </a>
+                
+                <a 
+                    id="job-portals-link"
+                    href="https://www.indeed.com" 
+                    target="_blank"
+                    class="bg-white p-6 rounded-xl shadow-md card-hover text-center block"
+                >
+                    <i class="fas fa-briefcase text-4xl text-green-600 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900">Job Portals</h3>
+                    <p class="text-gray-600">Discover data and analytics job opportunities</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-8">
+                <h3 class="text-2xl font-bold mb-4">Stay Updated on Career Trends</h3>
+                <button 
+                    id="footer-cta"
+                    class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-3 rounded-lg text-lg font-semibold transition-all duration-300"
+                >
+                    Get Career Updates
+                </button>
+            </div>
+            
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="https://www.linkedin.com" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                    <i class="fab fa-linkedin text-2xl"></i>
+                </a>
+                <a href="https://twitter.com" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                    <i class="fab fa-twitter text-2xl"></i>
+                </a>
+                <a href="https://github.com" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                    <i class="fab fa-github text-2xl"></i>
+                </a>
+            </div>
+            
+            <div class="text-center text-gray-400 text-sm">
+                <p>&copy; 2024 SkillRoute AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission handler
+        document.getElementById('skill-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                currentRole: document.getElementById('current-role').value
+            };
+            
+            // Simulate form submission
+            alert(`Thank you, ${formData.name}! We'll analyze your skills and send insights to ${formData.email}.`);
+            this.reset();
+        });
+
+        // Smooth scroll for hero CTA
+        document.getElementById('hero-cta').addEventListener('click', function() {
+            document.getElementById('skill-assessment').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Footer CTA handler
+        document.getElementById('footer-cta').addEventListener('click', function() {
+            alert('Thank you for subscribing! You\'ll receive career updates and insights.');
+        });
+
+        // Create placeholder PDF file path (will be created later)
+        // For now, the download link will work but file doesn't exist yet
+    </script>
+</body>
+</html>
+
+

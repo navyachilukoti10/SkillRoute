@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillRoute AI - Data-driven career guidance for future-ready professionals</title>
+    
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PMJT2WC5');</script>
+    <!-- End Google Tag Manager -->
+    
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HGRL9BVRC6"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-HGRL9BVRC6');
+    </script>
+    <!-- End Google Analytics 4 -->
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            --secondary-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --accent-color: #667eea;
+            --text-dark: #0f172a;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background: #ffffff;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero-background {
+            position: relative;
+            background: var(--primary-gradient);
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: float 25s ease-in-out infinite;
+        }
+
+        .hero-background::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.3; }
+        }
+
+        .grid-pattern {
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.6;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            padding: 160px 0 120px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+
+        .hero-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3.5rem, 9vw, 6rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            color: #ffffff;
+            letter-spacing: -0.03em;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.3rem, 3.5vw, 1.9rem);
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: #ffffff;
+            color: #667eea;
+            padding: 18px 42px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1.2s ease-out;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Section Styling */
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 3.75rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 4rem;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        /* Form Styling */
+        .form-container {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 3.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: 24px 24px 0 0;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-input::placeholder {
+            color: #94a3b8;
+        }
+
+        /* Cards */
+        .insight-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .insight-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--primary-gradient);
+            transform: scaleY(0);
+            transition: transform 0.4s ease;
+        }
+
+        .insight-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .insight-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.12);
+        }
+
+        .insight-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.25rem;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .insight-card p {
+            color: var(--text-light);
+            line-height: 1.9;
+            position: relative;
+            z-index: 1;
+            font-size: 1rem;
+        }
+
+        /* Resource Cards */
+        .resource-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resource-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            opacity: 0.03;
+            transition: left 0.5s ease;
+        }
+
+        .resource-card:hover::after {
+            left: 0;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 24px 48px rgba(102, 126, 234, 0.15);
+            border-color: var(--accent-color);
+        }
+
+        .resource-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            transition: transform 0.4s ease;
+        }
+
+        .resource-card:hover .resource-icon {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        /* Video Section */
+        .video-container {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 32px 64px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        /* Download Section */
+        .download-section {
+            background: var(--primary-gradient);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.4;
+        }
+
+        .download-btn {
+            background: #ffffff;
+            color: #667eea;
+            padding: 18px 45px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--primary-gradient);
+        }
+
+        .footer-btn {
+            background: #ffffff;
+            color: #667eea;
+            padding: 16px 36px;
+            border-radius: 12px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .social-link {
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.15);
+            color: #ffffff !important;
+        }
+
+        /* Background Patterns */
+        .pattern-bg {
+            background-color: var(--bg-light);
+            position: relative;
+        }
+
+        .pattern-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(102, 126, 234, 0.04) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(118, 75, 162, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 80px 0;
+            }
+            
+            .form-container {
+                padding: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content {
+                padding: 140px 0 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PMJT2WC5"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">SkillRoute AI</div>
+            <div class="nav-links">
+                <a href="#skill-assessment" class="nav-link">Assessment</a>
+                <a href="#career-insights" class="nav-link">Insights</a>
+                <a href="#video-section" class="nav-link">Resources</a>
+                <a href="#external-resources" class="nav-link">Learn More</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-background text-white">
+        <div class="grid-pattern"></div>
+        <div class="hero-content">
+            <div>
+                <h1 class="hero-title">SkillRoute AI</h1>
+                <p class="hero-subtitle">Data-driven career guidance for future-ready professionals</p>
+                <button id="hero-cta" class="btn-primary">
+                    <span>Check Your Career Path</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skill Assessment Section -->
+    <section id="skill-assessment" class="section-padding pattern-bg">
+        <div class="container" style="max-width: 750px;">
+            <h2 class="section-title fade-in">Skill Assessment</h2>
+            <p class="section-subtitle fade-in">Discover your career potential with our AI-powered analysis</p>
+            
+            <div class="form-container fade-in">
+                <form id="skill-form">
+                    <div class="form-group">
+                        <label for="name" class="form-label">
+                            <i class="fas fa-user" style="margin-right: 8px; color: var(--accent-color);"></i>Name
+                        </label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            required
+                            class="form-input"
+                            placeholder="Enter your full name"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label">
+                            <i class="fas fa-envelope" style="margin-right: 8px; color: var(--accent-color);"></i>Email
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required
+                            class="form-input"
+                            placeholder="your.email@example.com"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="current-role" class="form-label">
+                            <i class="fas fa-briefcase" style="margin-right: 8px; color: var(--accent-color);"></i>Current Role
+                        </label>
+                        <input 
+                            type="text" 
+                            id="current-role" 
+                            name="current-role" 
+                            required
+                            class="form-input"
+                            placeholder="e.g., Marketing Analyst, Data Scientist, etc."
+                        >
+                    </div>
+                    
+                    <button 
+                        type="submit" 
+                        id="form-submit"
+                        class="btn-primary"
+                        style="width: 100%; margin-top: 0.5rem; justify-content: center;"
+                    >
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analyze My Skills</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Insights Section -->
+    <section id="career-insights" class="section-padding bg-white">
+        <div class="container" style="max-width: 1100px;">
+            <h2 class="section-title fade-in">Career Insights</h2>
+            <p class="section-subtitle fade-in">Explore the future of work and discover in-demand career paths</p>
+            
+            <div style="display: grid; gap: 2.5rem;">
+                <div class="insight-card fade-in">
+                    <h3>
+                        <span style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); border-radius: 12px; color: white; font-size: 1.5rem;">
+                            <i class="fas fa-star"></i>
+                        </span>
+                        In-Demand Skills for 2024
+                    </h3>
+                    <p style="margin-bottom: 1.25rem;">
+                        The job market is rapidly evolving, and certain skills are becoming increasingly valuable. 
+                        Data analysis, machine learning, and cloud computing top the list of most sought-after technical skills. 
+                        Employers are looking for professionals who can interpret data, make data-driven decisions, and leverage 
+                        AI tools to solve complex business problems.
+                    </p>
+                    <p>
+                        Soft skills like critical thinking, communication, and adaptability are equally important. 
+                        The ability to translate technical insights into actionable business strategies is what sets 
+                        top performers apart in today's competitive landscape.
+                    </p>
+                </div>
+                
+                <div class="insight-card fade-in">
+                    <h3>
+                        <span style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); border-radius: 12px; color: white; font-size: 1.5rem;">
+                            <i class="fas fa-brain"></i>
+                        </span>
+                        AI & Data Careers
+                    </h3>
+                    <p style="margin-bottom: 1.25rem;">
+                        Artificial Intelligence and Data Science represent some of the fastest-growing career paths. 
+                        Roles like Data Scientist, Machine Learning Engineer, and AI Research Scientist offer excellent 
+                        growth potential and competitive salaries. These positions require a strong foundation in mathematics, 
+                        statistics, and programming, along with domain expertise.
+                    </p>
+                    <p style="margin-bottom: 1.25rem;">
+                        The demand for AI professionals spans across industries—from healthcare and finance to marketing 
+                        and e-commerce. Companies are investing heavily in AI infrastructure, creating thousands of new 
+                        opportunities for skilled professionals. Specializations in natural language processing, computer 
+                        vision, and predictive analytics are particularly hot.
+                    </p>
+                    <p>
+                        Career progression typically moves from junior analyst roles to senior data scientist positions, 
+                        with opportunities to lead teams or become a Chief Data Officer. Continuous learning and staying 
+                        updated with the latest tools and frameworks is crucial for long-term success in this field.
+                    </p>
+                </div>
+                
+                <div class="insight-card fade-in">
+                    <h3>
+                        <span style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); border-radius: 12px; color: white; font-size: 1.5rem;">
+                            <i class="fas fa-chart-bar"></i>
+                        </span>
+                        Marketing Analytics Roles
+                    </h3>
+                    <p style="margin-bottom: 1.25rem;">
+                        Marketing Analytics has transformed how businesses understand and engage with their customers. 
+                        Modern marketing teams rely on data to optimize campaigns, measure ROI, and personalize customer 
+                        experiences. Roles in this field include Marketing Analyst, Digital Marketing Manager, and 
+                        Marketing Data Scientist.
+                    </p>
+                    <p style="margin-bottom: 1.25rem;">
+                        These professionals use tools like Google Analytics, Tableau, and SQL to analyze customer behavior, 
+                        track campaign performance, and identify growth opportunities. They work closely with marketing teams 
+                        to translate data insights into actionable strategies that drive revenue and customer engagement.
+                    </p>
+                    <p>
+                        The field requires a unique blend of analytical skills and marketing intuition. Successful marketing 
+                        analysts understand both the technical aspects of data analysis and the creative elements of marketing. 
+                        With the rise of digital marketing and e-commerce, the demand for skilled marketing analysts continues 
+                        to grow across all industries.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section id="video-section" class="section-padding pattern-bg">
+        <div class="container" style="max-width: 1100px;">
+            <h2 class="section-title fade-in">How Data Analytics Shapes Modern Careers</h2>
+            <p class="section-subtitle fade-in">Watch industry experts discuss the future of data-driven careers</p>
+            <div class="video-container fade-in" style="position: relative; padding-bottom: 56.25%; height: 0;">
+                <iframe 
+                    id="career-video"
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"
+                    src="https://www.youtube.com/embed/8pHzh1VRSQE" 
+                    title="How data analytics shapes modern careers"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen
+                ></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download-section" class="section-padding download-section text-white">
+        <div class="container text-center" style="position: relative; z-index: 10;">
+            <h2 class="section-title fade-in" style="color: white;">Get Your Career Roadmap</h2>
+            <p class="section-subtitle fade-in" style="color: rgba(255,255,255,0.95); max-width: 650px; margin: 0 auto 3rem;">
+                Download our comprehensive guide to planning your data-driven career path
+            </p>
+            <a 
+                id="pdf-download"
+                href="career-roadmap.pdf" 
+                download
+                class="download-btn fade-in"
+            >
+                <i class="fas fa-download"></i>
+                <span>Download Career Roadmap PDF</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- External Resources Section -->
+    <section id="external-resources" class="section-padding bg-white">
+        <div class="container" style="max-width: 1100px;">
+            <h2 class="section-title fade-in">External Resources</h2>
+            <p class="section-subtitle fade-in">Connect with platforms that can accelerate your career growth</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                <a 
+                    id="linkedin-link"
+                    href="https://www.linkedin.com" 
+                    target="_blank"
+                    class="resource-card fade-in"
+                    style="text-decoration: none; color: inherit;"
+                >
+                    <div class="resource-icon" style="color: #0077b5;">
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                    <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.75rem;">LinkedIn</h3>
+                    <p style="color: var(--text-light); line-height: 1.7;">Connect with professionals and explore career opportunities</p>
+                </a>
+                
+                <a 
+                    id="coursera-link"
+                    href="https://www.coursera.org" 
+                    target="_blank"
+                    class="resource-card fade-in"
+                    style="text-decoration: none; color: inherit;"
+                >
+                    <div class="resource-icon" style="color: #0056d2;">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.75rem;">Coursera</h3>
+                    <p style="color: var(--text-light); line-height: 1.7;">Enroll in courses to advance your skills and career</p>
+                </a>
+                
+                <a 
+                    id="job-portals-link"
+                    href="https://www.indeed.com" 
+                    target="_blank"
+                    class="resource-card fade-in"
+                    style="text-decoration: none; color: inherit;"
+                >
+                    <div class="resource-icon" style="color: #2164f3;">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.75rem;">Job Portals</h3>
+                    <p style="color: var(--text-light); line-height: 1.7;">Discover data and analytics job opportunities</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16">
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="text-center mb-10">
+                <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 700; color: white; margin-bottom: 1.5rem;">
+                    Stay Updated on Career Trends
+                </h3>
+                <button 
+                    id="footer-cta"
+                    class="footer-btn"
+                >
+                    <i class="fas fa-bell"></i>
+                    <span>Get Career Updates</span>
+                </button>
+            </div>
+            
+            <div style="display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                <a href="https://www.linkedin.com" target="_blank" class="social-link" style="color: #94a3b8; font-size: 1.75rem;">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="https://twitter.com" target="_blank" class="social-link" style="color: #94a3b8; font-size: 1.75rem;">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://github.com" target="_blank" class="social-link" style="color: #94a3b8; font-size: 1.75rem;">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+            
+            <div class="text-center" style="color: #94a3b8; font-size: 0.9rem;">
+                <p>&copy; 2024 SkillRoute AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize dataLayer for GTM
+        window.dataLayer = window.dataLayer || [];
+        
+        // Helper function to push events to dataLayer
+        function pushToDataLayer(eventName, eventParams) {
+            dataLayer.push({
+                'event': eventName,
+                ...eventParams
+            });
+            // Also send to GA4
+            if (typeof gtag !== 'undefined') {
+                gtag('event', eventName, eventParams);
+            }
+        }
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Scroll Depth Tracking
+        let scrollDepthTracked = {
+            25: false,
+            50: false,
+            75: false,
+            100: false
+        };
+
+        function trackScrollDepth() {
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight;
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollPercentage = Math.round((scrollTop / (documentHeight - windowHeight)) * 100);
+
+            [25, 50, 75, 100].forEach(threshold => {
+                if (scrollPercentage >= threshold && !scrollDepthTracked[threshold]) {
+                    scrollDepthTracked[threshold] = true;
+                    pushToDataLayer('scroll_depth', {
+                        'scroll_percentage': threshold,
+                        'page_location': window.location.href,
+                        'page_title': document.title
+                    });
+                }
+            });
+        }
+
+        // Track scroll depth
+        let scrollTimeout;
+        window.addEventListener('scroll', function() {
+            if (scrollTimeout) {
+                clearTimeout(scrollTimeout);
+            }
+            scrollTimeout = setTimeout(trackScrollDepth, 100);
+        });
+
+        // Form submission handler with tracking
+        document.getElementById('skill-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                currentRole: document.getElementById('current-role').value
+            };
+            
+            // Track form submission
+            pushToDataLayer('form_submit', {
+                'form_name': 'skill_assessment',
+                'form_id': 'skill-form',
+                'page_location': window.location.href,
+                'page_title': document.title
+            });
+            
+            // Enhanced form submission with animation
+            const submitBtn = document.getElementById('form-submit');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Analyzing...</span>';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert(`Thank you, ${formData.name}! We'll analyze your skills and send insights to ${formData.email}.`);
+                this.reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 1500);
+        });
+
+        // Button Click Tracking
+        // Hero CTA Button
+        document.getElementById('hero-cta').addEventListener('click', function() {
+            pushToDataLayer('button_click', {
+                'button_name': 'hero_cta',
+                'button_text': 'Check Your Career Path',
+                'page_location': window.location.href,
+                'page_title': document.title
+            });
+            
+            document.getElementById('skill-assessment').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        });
+
+        // Footer CTA Button
+        document.getElementById('footer-cta').addEventListener('click', function() {
+            pushToDataLayer('button_click', {
+                'button_name': 'footer_cta',
+                'button_text': 'Get Career Updates',
+                'page_location': window.location.href,
+                'page_title': document.title
+            });
+            
+            const btn = this;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i><span>Subscribed!</span>';
+            btn.style.background = 'linear-gradient(135deg, #48bb78 0%, #38a169 100%)';
+            btn.style.color = 'white';
+            
+            setTimeout(() => {
+                alert('Thank you for subscribing! You\'ll receive career updates and insights.');
+                btn.innerHTML = originalText;
+                btn.style.background = '';
+                btn.style.color = '';
+            }, 2000);
+        });
+
+        // Form Submit Button
+        document.getElementById('form-submit').addEventListener('click', function() {
+            pushToDataLayer('button_click', {
+                'button_name': 'form_submit',
+                'button_text': 'Analyze My Skills',
+                'page_location': window.location.href,
+                'page_title': document.title
+            });
+        });
+
+        // Link Click Tracking (External Resources)
+        document.getElementById('linkedin-link').addEventListener('click', function() {
+            pushToDataLayer('outbound_click', {
+                'link_url': this.href,
+                'link_text': 'LinkedIn',
+                'page_location': window.location.href,
+                'page_title': document.title
+            });
+        });
+
+        document.getElementById('coursera-link').addEventListener('click', function() {
+            pushToDataLayer('outbound_click', {
+                'link_url': this.href,
+                'link_text': 'Coursera',
+                'page_location': window.location.href,
+                'page_title': document.title
+            });
+        });
+
+        document.getElementById('job-portals-link').addEventListener('click', function() {
+            pushToDataLayer('outbound_click', {
+                'link_url': this.href,
+                'link_text': 'Job Portals',
+                'page_location': window.location.href,
+                'page_title': document.title
+            });
+        });
+
+        // PDF Download Tracking
+        document.getElementById('pdf-download').addEventListener('click', function() {
+            pushToDataLayer('file_download', {
+                'file_name': 'career-roadmap.pdf',
+                'file_extension': 'pdf',
+                'link_url': this.href,
+                'link_text': 'Download Career Roadmap PDF',
+                'page_location': window.location.href,
+                'page_title': document.title
+            });
+        });
+
+        // Video Event Tracking
+        const video = document.getElementById('career-video');
+        if (video) {
+            // Track video start
+            video.addEventListener('play', function() {
+                pushToDataLayer('video_start', {
+                    'video_title': 'How data analytics shapes modern careers',
+                    'video_url': video.src,
+                    'page_location': window.location.href,
+                    'page_title': document.title
+                });
+            });
+
+            // Track video progress (25%, 50%, 75%, 100%)
+            let videoProgressTracked = {
+                25: false,
+                50: false,
+                75: false,
+                100: false
+            };
+
+            video.addEventListener('timeupdate', function() {
+                if (video.duration) {
+                    const progress = Math.round((video.currentTime / video.duration) * 100);
+                    [25, 50, 75, 100].forEach(threshold => {
+                        if (progress >= threshold && !videoProgressTracked[threshold]) {
+                            videoProgressTracked[threshold] = true;
+                            pushToDataLayer('video_progress', {
+                                'video_title': 'How data analytics shapes modern careers',
+                                'video_url': video.src,
+                                'video_percent': threshold,
+                                'page_location': window.location.href,
+                                'page_title': document.title
+                            });
+                        }
+                    });
+                }
+            });
+
+            // Track video complete
+            video.addEventListener('ended', function() {
+                pushToDataLayer('video_complete', {
+                    'video_title': 'How data analytics shapes modern careers',
+                    'video_url': video.src,
+                    'page_location': window.location.href,
+                    'page_title': document.title
+                });
+            });
+        }
+
+        // Page View Tracking
+        pushToDataLayer('page_view', {
+            'page_location': window.location.href,
+            'page_title': document.title
+        });
+
+        // Add smooth scroll behavior
+        document.documentElement.style.scrollBehavior = 'smooth';
+    </script>
+</body>
+</html>
